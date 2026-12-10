@@ -1,0 +1,19 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.env
+.DS_Store
+data/
+datasets/
+runs/
+outputs/
+checkpoints/
+wandb/
+*.pt
+*.pth
+*.onnx
+*.engine
+
+# local
+.venv/
+data
