@@ -133,8 +133,10 @@ def main() -> None:
     ap.add_argument("--max-frames", type=int, default=None)
     ap.add_argument("--out", default="outputs", help="folder for trajectory and plot")
     ap.add_argument("--n-features", type=int, default=VOConfig.n_features)
+    ap.add_argument("--seed", type=int, default=0, help="random seed for RANSAC")
     args = ap.parse_args()
 
+    cv2.setRNGSeed(args.seed)  # RANSAC is random: fix the seed so runs are repeatable
     seq = KittiSequence(args.data, args.seq)
     if seq.gt_poses is None:
         raise SystemExit("v1 needs ground truth for scale: use sequences 00-10.")
